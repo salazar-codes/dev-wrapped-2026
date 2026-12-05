@@ -1,4 +1,4 @@
-# Dev Wrapped
+# Dev Wrapped 2026
 
 Un resumen anual al estilo *Wrapped* pero para developers: commits, lenguajes, repos, rachas y tu "personalidad dev", con una intro animada y una imagen resumen descargable.
 
@@ -133,8 +133,32 @@ public/data/     schema.json + profiles/*.json
 
 ---
 
+## Tecnologías y librerías
+
+| Librería | Uso en el proyecto | Licencia |
+|---|---|---|
+| [Vite](https://vitejs.dev/) | Servidor de desarrollo y build (dev dependency) | MIT |
+| [GSAP](https://gsap.com/) | Animaciones: intro, transiciones de historias, contadores | [Licencia estándar de GSAP](https://gsap.com/standard-license/) (gratuita, incluso para uso comercial) |
+| [@fontsource-variable/archivo](https://fontsource.org/fonts/archivo) | Tipografía Archivo (títulos condensados y texto) | Paquete MIT · fuente SIL OFL 1.1 |
+| [@fontsource-variable/unbounded](https://fontsource.org/fonts/unbounded) | Tipografía Unbounded (números y títulos) | Paquete MIT · fuente SIL OFL 1.1 |
+
+Sin librerías externas también se usan:
+
+- **WebGL** nativo del navegador para el fondo animado (shader propio en `src/gl/`).
+- **Canvas 2D** para generar la imagen PNG para compartir.
+- **API REST pública de GitHub** y la página pública de contribuciones, solo desde `scripts/generate-profile.js` (Node 18+ con `fetch` nativo).
+- **GitHub Actions** (`actions/checkout`, `actions/setup-node`, `actions/upload-pages-artifact`, `actions/deploy-pages`) para el despliegue.
+
+## Aviso legal / Disclaimer
+
+- **Proyecto educativo y sin fines de lucro.** Dev Wrapped es un proyecto personal de código abierto creado para aprender y experimentar con animaciones, WebGL y datos públicos. No se vende, no tiene publicidad y no busca generar ingresos.
+- **Inspirado en Spotify Wrapped.** La idea y el formato de "resumen anual en historias" están inspirados en *Spotify Wrapped*. Este proyecto **no está afiliado, patrocinado ni respaldado por Spotify AB**. Spotify y Spotify Wrapped son marcas registradas de Spotify AB. No se usan logos, tipografías, música ni otros recursos de Spotify: el diseño, la marca `</>` y los gráficos son originales.
+- **No afiliado a GitHub.** GitHub y el logo de Octocat son marcas de GitHub, Inc. Los datos se obtienen únicamente de información **pública** de los perfiles; el proyecto no accede a datos privados ni los almacena en servidores propios.
+- **Datos de terceros.** Si generas el Wrapped de otra persona, respeta su privacidad y los [Términos de servicio de GitHub](https://docs.github.com/es/site-policy/github-terms/github-terms-of-service). Las métricas son aproximadas y pueden no coincidir exactamente con las de GitHub.
+- **Sin garantías.** El software se ofrece "tal cual", sin garantías de ningún tipo, según la licencia MIT.
+
 ## English
 
 Dev Wrapped is a Wrapped-style yearly recap for developers built from a GitHub profile. Only a demo profile is committed. Generate yours with `npm run generate -- <user>` and set `VITE_WRAPPED_USER` in `.env.local` (schema in `docs/DATA_SCHEMA.md`); for GitHub Pages set the `WRAPPED_USER` repo variable; a GitHub API provider can be plugged in later via `src/data/providers/github.js`. All copy lives in `src/i18n/locales`, all settings in `src/config/app.config.js`. Run `npm install && npm run dev`.
 
-Licensed under MIT.
+Licensed under MIT. Educational, non-commercial project inspired by Spotify Wrapped; not affiliated with or endorsed by Spotify AB or GitHub, Inc. All trademarks belong to their respective owners.

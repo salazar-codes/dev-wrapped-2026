@@ -1,0 +1,60 @@
+# Builds the site and publishes it to GitHub Pages.
+# Runs on every push to main, every Monday (to refresh the GitHub data) and manually.
+# One-time setup: repo Settings → Pages → Source: "GitHub Actions".
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 11 * * 1' # Mondays 06:00 Lima (11:00 UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  # Whose Wrapped to publish. Set it in Settings → Secrets and variables → Actions → Variables → WRAPPED_USER.
+  # Empty = the demo profile (octocat). Your JSON is generated here and never committed.
+  WRAPPED_USER: ${{ vars.WRAPPED_USER }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Build the profile JSON from public GitHub data (skipped when WRAPPED_USER is empty).
+      - name: Generate profile data
+        if: env.WRAPPED_USER != ''
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/generate-profile.js "$WRAPPED_USER"
+      - run: npm run validate:data
+      - name: Build
+        env:
+          VITE_WRAPPED_USER: ${{ env.WRAPPED_USER }}
+        run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
