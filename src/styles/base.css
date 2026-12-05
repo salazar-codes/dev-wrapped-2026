@@ -1,0 +1,215 @@
+/* Design tokens. Colors are overwritten at runtime from config.theme. */
+:root {
+  --c-bg: #121212;
+  --c-surface: #1e1e1e;
+  --c-text: #f5f1e8;
+  --c-muted: #a8a39a;
+  --c-lime: #c9f45b;
+  --c-coral: #ff7a6b;
+  --c-peach: #ffb199;
+  --c-cyan: #6ff3e6;
+  --c-lavender: #a58bff;
+
+  --font-display: 'Unbounded Variable', 'Unbounded', system-ui, sans-serif;
+  --font-body: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+
+  --glass-bg: rgba(255, 255, 255, 0.07);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-blur: 18px;
+
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --pad: clamp(18px, 5vw, 32px);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --frame-w: min(100vw, 480px);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+body { overflow: hidden; }
+
+button { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+img { display: block; max-width: 100%; }
+
+:focus-visible { outline: 2px solid var(--c-lime); outline-offset: 3px; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- Background layers ---------- */
+.bg-canvas,
+.bg-fallback,
+.grain {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.bg-canvas { z-index: 0; display: block; }
+.bg-fallback {
+  z-index: 0;
+  display: none;
+  background:
+    radial-gradient(60% 40% at 20% 10%, rgba(111, 243, 230, 0.55), transparent 70%),
+    radial-gradient(50% 35% at 80% 18%, rgba(255, 122, 107, 0.5), transparent 70%),
+    radial-gradient(60% 40% at 50% 100%, rgba(165, 139, 255, 0.35), transparent 70%),
+    var(--c-bg);
+  filter: blur(20px);
+}
+.no-webgl .bg-canvas { display: none; }
+.no-webgl .bg-fallback { display: block; }
+
+/* Vintage film grain (inline SVG noise) */
+.grain {
+  z-index: 50;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.9s steps(3) infinite;
+}
+.no-grain .grain { display: none; }
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  33% { transform: translate(-3%, 2%); }
+  66% { transform: translate(2%, -3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ---------- Layout ---------- */
+.app {
+  position: relative;
+  z-index: 1;
+  height: 100dvh;
+  width: 100%;
+}
+.view {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+}
+
+/* ---------- Glass ---------- */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  --h: 48px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--h);
+  padding: 0 26px;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease, background-color 0.2s ease;
+  user-select: none;
+}
+.btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+.btn:active { transform: scale(0.97); }
+.btn--gradient {
+  color: #fff;
+  min-width: 220px;
+  background: linear-gradient(100deg, var(--c-lavender) 0%, var(--c-coral) 50%, var(--c-lavender) 100%);
+  background-size: 200% 100%;
+  animation: btnflow 6s linear infinite;
+  box-shadow: 0 8px 30px rgba(255, 122, 107, 0.35);
+}
+@keyframes btnflow { to { background-position: -200% 0; } }
+.btn--lime { background: var(--c-lime); color: #111; }
+.btn--light { background: var(--c-text); color: #111; }
+.btn--ghost { background: transparent; color: var(--c-text); box-shadow: inset 0 0 0 1.5px rgba(245, 241, 232, 0.7); }
+.btn[aria-disabled='true'] { opacity: 0.5; pointer-events: none; }
+
+.btn .spinner { display: none; }
+.btn.is-loading .btn__label { visibility: hidden; }
+.btn.is-loading .spinner { display: block; position: absolute; }
+.spinner {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2.5px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.chip--lime { background: var(--c-lime); color: #111; }
+.chip--glass { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.15); }
+.chip .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+.lang-toggle {
+  position: fixed;
+  z-index: 40;
+  top: calc(14px + var(--safe-top));
+  right: max(14px, calc((100vw - var(--frame-w)) / 2 + 14px));
+  height: 34px;
+  min-width: 46px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+/* Brand mark */
+.mark { color: var(--c-text); flex: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .grain, .btn--gradient { animation: none; }
+}

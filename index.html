@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#121212" />
+    <meta name="description" content="Dev Wrapped: your year in code, Wrapped style." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Dev Wrapped</title>
+  </head>
+  <body>
+    <!-- Animated background (WebGL) + vintage grain -->
+    <canvas id="bg-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+    <div class="bg-fallback" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <button type="button" class="lang-toggle glass" id="lang-toggle" data-i18n="common.languageToggle" data-i18n-attr="aria-label:common.languageToggleLabel"></button>
+
+    <main id="app" class="app">
+      <!-- 1. Intro: loader → glowing mark → hero -->
+      <section class="view view--intro" id="view-intro" aria-live="polite">
+        <div class="intro__loader" id="intro-loader"><span class="intro__percent" id="intro-percent">0%</span></div>
+        <div class="intro__orb" id="intro-orb" aria-hidden="true"><div class="orb"><span class="orb__glyph">&lt;/&gt;</span></div></div>
+        <div class="intro__hero" id="intro-hero">
+          <h1 class="hero-title" id="hero-title"></h1>
+          <div class="intro__bottom">
+            <p class="hero__subtitle" data-i18n="hero.subtitle"></p>
+            <button type="button" class="btn btn--gradient" id="hero-cta"><span data-i18n="hero.cta"></span></button>
+          </div>
+        </div>
+        <p class="intro__skip" id="intro-skip" data-i18n="common.skip"></p>
+      </section>
+
+      <!-- 2. Username -->
+      <section class="view view--setup" id="view-setup" hidden>
+        <form class="setup" id="setup-form" novalidate autocomplete="off">
+          <h2 class="setup__title" data-i18n="setup.title"></h2>
+          <p class="setup__desc" data-i18n="setup.description"></p>
+
+          <div class="setup__avatar" data-depth="1.4">
+            <span class="chip chip--lime setup__badge"><span class="dot"></span><span data-i18n="setup.badge"></span></span>
+            <div class="avatar-ring">
+              <div class="avatar" id="setup-avatar"><span class="orb__glyph">&lt;/&gt;</span></div>
+            </div>
+            <span class="chip chip--lime setup__handle" id="setup-handle">@</span>
+          </div>
+
+          <label class="field glass">
+            <span class="field__prefix">github.com/</span>
+            <input class="field__input" id="setup-input" name="username" type="text" inputmode="text" spellcheck="false" autocapitalize="off" maxlength="39" data-i18n-attr="placeholder:setup.placeholder,aria-label:setup.label" />
+          </label>
+
+          <div class="setup__actions">
+            <button type="button" class="btn btn--ghost" id="setup-skip"><span data-i18n="setup.skip"></span></button>
+            <button type="submit" class="btn btn--lime" id="setup-submit"><span class="btn__label" data-i18n="setup.submit"></span><span class="spinner" aria-hidden="true"></span></button>
+          </div>
+          <p class="setup__note" data-i18n="setup.note"></p>
+          <p class="setup__note setup__note--demo" id="setup-demo" data-i18n="setup.demoNote" hidden></p>
+          <p class="setup__error" id="setup-error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <!-- 3. Story (filled from JS) -->
+      <section class="view view--story" id="view-story" hidden></section>
+    </main>
+
+    <!-- Share modal -->
+    <div class="modal" id="share-modal" role="dialog" aria-modal="true" aria-labelledby="share-title" hidden>
+      <div class="modal__backdrop" data-close></div>
+      <div class="modal__panel glass">
+        <header class="modal__header">
+          <h2 id="share-title" data-i18n="modal.title"></h2>
+          <button type="button" class="icon-btn" data-close data-i18n-attr="aria-label:common.close">✕</button>
+        </header>
+        <div class="modal__preview" id="share-preview">
+          <p class="modal__status" id="share-status" data-i18n="modal.generating"></p>
+        </div>
+        <a class="btn btn--light modal__download" id="share-download" download aria-disabled="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i18n="modal.download"></span>
+        </a>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

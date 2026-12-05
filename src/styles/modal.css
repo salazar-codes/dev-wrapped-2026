@@ -1,0 +1,42 @@
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.modal__backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.modal__panel {
+  --glass-bg: rgba(30, 30, 30, 0.55);
+  position: relative;
+  width: min(100%, 420px);
+  max-height: calc(100dvh - 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+}
+.modal__header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.modal__header h2 { margin: 0; font-family: var(--font-display); font-size: 17px; font-weight: 700; }
+.modal__preview {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.3);
+}
+.modal__preview img {
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 190px);
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  border-radius: 14px;
+}
+.modal__status { margin: 0; padding: 60px 20px; font-size: 14px; opacity: 0.8; }
+.modal__download { width: 100%; }

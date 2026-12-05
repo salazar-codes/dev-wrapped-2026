@@ -1,0 +1,213 @@
+{
+  "meta": {
+    "title": "Dev Wrapped {year}",
+    "description": "Your year in code, Wrapped style."
+  },
+  "common": {
+    "languageToggle": "ES",
+    "languageToggleLabel": "Cambiar a español",
+    "close": "Close",
+    "next": "Next",
+    "previous": "Previous",
+    "pause": "Pause",
+    "resume": "Resume",
+    "skip": "Tap to skip"
+  },
+  "hero": {
+    "subtitle": "See how your {year} in code went: languages, repos, commits and a bit of your dev personality.",
+    "cta": "See my Wrapped"
+  },
+  "setup": {
+    "badge": "Your profile",
+    "title": "Who's coding?",
+    "description": "Type your GitHub username. Leave it empty and we'll use the default profile.",
+    "label": "GitHub username",
+    "placeholder": "github-username",
+    "skip": "Skip",
+    "submit": "Let's go",
+    "note": "We only use public GitHub information.",
+    "demoNote": "Demo version: a configured profile is shown for now.",
+    "loading": "Wrapping up your year…",
+    "error": "We couldn't load the data. Check the profile JSON file."
+  },
+  "story": {
+    "progress": "Story {current} of {total}",
+    "share": "Share my Wrapped",
+    "tapHint": "Tap the sides to move"
+  },
+  "slides": {
+    "opening": {
+      "kicker": "Your {year} in code",
+      "title": "{name}, this was your year on GitHub",
+      "subtitle": "Commits, languages, streaks and some personality. Let's go."
+    },
+    "commits": {
+      "teaser": "Speaking of commits…",
+      "label": "commits in {year}",
+      "growthUp": "{percent}% more than last year",
+      "growthDown": "{percent}% less than last year",
+      "bestMonth": "Your most productive month was {month}.",
+      "pullRequests": "Pull requests",
+      "issues": "Issues",
+      "reviews": "Reviews"
+    },
+    "languages": {
+      "teaser": "Which language did you dream in this year?",
+      "title": "Your top languages",
+      "footnote": "{language} was your mother tongue with {percent}% of your code."
+    },
+    "repos": {
+      "teaser": "Some repos shone brighter than others",
+      "title": "Your most starred repos",
+      "stars": "stars",
+      "forks": "forks"
+    },
+    "activity": {
+      "teaser": "When do your best ideas show up?",
+      "title": "Your flow time",
+      "dayLabel": "Most active day",
+      "hourLabel": "Peak hour",
+      "note": "On {day} around {hour}, your keyboard was on fire."
+    },
+    "streak": {
+      "teaser": "Consistency can be coded too",
+      "title": "Your longest streak",
+      "unit": "days in a row",
+      "range": "From {start} to {end}",
+      "activeDays": "{count} active days this year"
+    },
+    "personality": {
+      "teaser": "And after analyzing all of that…",
+      "kicker": "Your dev personality"
+    },
+    "summary": {
+      "title": "Relive your Wrapped",
+      "caption": "Your summary",
+      "share": "Share summary",
+      "replay": "Replay"
+    }
+  },
+  "shareCard": {
+    "topLanguages": "Top languages",
+    "topRepos": "Top repos",
+    "commits": "Commits in {year}",
+    "personality": "Dev personality",
+    "streak": "Longest streak",
+    "streakValue": "{days} days",
+    "peakHour": "Peak hour"
+  },
+  "modal": {
+    "title": "Your image to share",
+    "generating": "Generating image…",
+    "download": "Download PNG",
+    "error": "The image could not be generated."
+  },
+  "time": {
+    "weekdays": [
+      "Sundays",
+      "Mondays",
+      "Tuesdays",
+      "Wednesdays",
+      "Thursdays",
+      "Fridays",
+      "Saturdays"
+    ],
+    "weekdaysShort": [
+      "S",
+      "M",
+      "T",
+      "W",
+      "T",
+      "F",
+      "S"
+    ],
+    "weekdaysSingular": [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ]
+  },
+  "personalities": {
+    "streakMachine": {
+      "title": "The Unstoppable Machine",
+      "description": "Your contribution graph looks like a golf course. Showing up every day is your superpower.",
+      "traits": [
+        "Consistent",
+        "Disciplined",
+        "Deep green"
+      ]
+    },
+    "nightOwl": {
+      "title": "Night Owl",
+      "description": "While the world sleeps, you deploy. Your best commits arrive with the moon.",
+      "traits": [
+        "Dark mode",
+        "Midnight coffee",
+        "Pure silence"
+      ]
+    },
+    "earlyBird": {
+      "title": "Early Bird Coder",
+      "description": "You push before everyone else opens their inbox. Your productivity rises with the sun.",
+      "traits": [
+        "Morning person",
+        "Focused",
+        "Inbox zero"
+      ]
+    },
+    "weekendWarrior": {
+      "title": "Weekend Warrior",
+      "description": "While others rest, you build side projects. Saturday is your favorite sprint.",
+      "traits": [
+        "Side projects",
+        "Curious",
+        "No meetings"
+      ]
+    },
+    "polyglot": {
+      "title": "The Polyglot",
+      "description": "You jump between languages like switching tabs. No stack can resist you.",
+      "traits": [
+        "Versatile",
+        "Explorer",
+        "Full stack"
+      ]
+    },
+    "openSourceStar": {
+      "title": "Open Source Star",
+      "description": "The community follows you and your repos prove it. Your code travels far.",
+      "traits": [
+        "Community",
+        "Generous",
+        "Influential"
+      ]
+    },
+    "architect": {
+      "title": "The Architect",
+      "description": "You build step by step, calmly and with good structure. You make things last.",
+      "traits": [
+        "Methodical",
+        "Solid",
+        "Clear vision"
+      ]
+    }
+  }
+}

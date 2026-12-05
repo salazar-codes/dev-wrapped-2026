@@ -1,0 +1,213 @@
+{
+  "meta": {
+    "title": "Dev Wrapped {year}",
+    "description": "Tu año en código, al estilo Wrapped."
+  },
+  "common": {
+    "languageToggle": "EN",
+    "languageToggleLabel": "Switch to English",
+    "close": "Cerrar",
+    "next": "Siguiente",
+    "previous": "Anterior",
+    "pause": "Pausar",
+    "resume": "Reanudar",
+    "skip": "Toca para saltar"
+  },
+  "hero": {
+    "subtitle": "Descubre cómo fue tu {year} en código: lenguajes, repos, commits y un poco de tu personalidad dev.",
+    "cta": "Ver mi Wrapped"
+  },
+  "setup": {
+    "badge": "Tu perfil",
+    "title": "¿Quién está programando?",
+    "description": "Escribe tu usuario de GitHub. Si lo dejas vacío, usaremos el perfil por defecto.",
+    "label": "Usuario de GitHub",
+    "placeholder": "usuario-de-github",
+    "skip": "Omitir",
+    "submit": "Vamos",
+    "note": "Solo usamos información pública de GitHub.",
+    "demoNote": "Versión demo: por ahora se muestra un perfil configurado.",
+    "loading": "Preparando tu Wrapped…",
+    "error": "No pudimos cargar los datos. Revisa el archivo JSON del perfil."
+  },
+  "story": {
+    "progress": "Historia {current} de {total}",
+    "share": "Compartir mi Wrapped",
+    "tapHint": "Toca a los lados para avanzar"
+  },
+  "slides": {
+    "opening": {
+      "kicker": "Tu {year} en código",
+      "title": "{name}, este fue tu año en GitHub",
+      "subtitle": "Commits, lenguajes, rachas y algo de personalidad. Vamos allá."
+    },
+    "commits": {
+      "teaser": "Hablando de commits…",
+      "label": "commits en {year}",
+      "growthUp": "{percent}% más que el año pasado",
+      "growthDown": "{percent}% menos que el año pasado",
+      "bestMonth": "Tu mes más productivo fue {month}.",
+      "pullRequests": "Pull requests",
+      "issues": "Issues",
+      "reviews": "Reviews"
+    },
+    "languages": {
+      "teaser": "¿En qué lenguaje soñaste este año?",
+      "title": "Tus top lenguajes",
+      "footnote": "{language} fue tu lengua materna con el {percent}% de tu código."
+    },
+    "repos": {
+      "teaser": "Algunos repos brillaron más que otros",
+      "title": "Tus repos más estrellados",
+      "stars": "estrellas",
+      "forks": "forks"
+    },
+    "activity": {
+      "teaser": "¿Cuándo llegan tus mejores ideas?",
+      "title": "Tu momento de flow",
+      "dayLabel": "Día más activo",
+      "hourLabel": "Hora pico",
+      "note": "Los {day} alrededor de las {hour}, tu teclado echaba humo."
+    },
+    "streak": {
+      "teaser": "La constancia también se programa",
+      "title": "Tu racha más larga",
+      "unit": "días seguidos",
+      "range": "Del {start} al {end}",
+      "activeDays": "{count} días activos en el año"
+    },
+    "personality": {
+      "teaser": "Y después de analizar todo eso…",
+      "kicker": "Tu personalidad dev"
+    },
+    "summary": {
+      "title": "Revive tu Wrapped",
+      "caption": "Tu resumen",
+      "share": "Compartir resumen",
+      "replay": "Volver a reproducir"
+    }
+  },
+  "shareCard": {
+    "topLanguages": "Top lenguajes",
+    "topRepos": "Top repos",
+    "commits": "Commits en {year}",
+    "personality": "Personalidad dev",
+    "streak": "Racha más larga",
+    "streakValue": "{days} días",
+    "peakHour": "Hora pico"
+  },
+  "modal": {
+    "title": "Tu imagen para compartir",
+    "generating": "Generando imagen…",
+    "download": "Descargar PNG",
+    "error": "No se pudo generar la imagen."
+  },
+  "time": {
+    "weekdays": [
+      "domingos",
+      "lunes",
+      "martes",
+      "miércoles",
+      "jueves",
+      "viernes",
+      "sábados"
+    ],
+    "weekdaysShort": [
+      "D",
+      "L",
+      "M",
+      "X",
+      "J",
+      "V",
+      "S"
+    ],
+    "weekdaysSingular": [
+      "Domingo",
+      "Lunes",
+      "Martes",
+      "Miércoles",
+      "Jueves",
+      "Viernes",
+      "Sábado"
+    ],
+    "months": [
+      "enero",
+      "febrero",
+      "marzo",
+      "abril",
+      "mayo",
+      "junio",
+      "julio",
+      "agosto",
+      "septiembre",
+      "octubre",
+      "noviembre",
+      "diciembre"
+    ]
+  },
+  "personalities": {
+    "streakMachine": {
+      "title": "La Máquina Imparable",
+      "description": "Tu gráfico de contribuciones parece un campo de golf. Aparecer todos los días es tu superpoder.",
+      "traits": [
+        "Constante",
+        "Disciplinado",
+        "Verde intenso"
+      ]
+    },
+    "nightOwl": {
+      "title": "Búho Nocturno",
+      "description": "Cuando el mundo duerme, tú haces deploy. Tus mejores commits llegan con la luna.",
+      "traits": [
+        "Modo oscuro",
+        "Café a medianoche",
+        "Silencio absoluto"
+      ]
+    },
+    "earlyBird": {
+      "title": "Madrugador del Código",
+      "description": "Haces push antes de que el resto abra el correo. Tu productividad sale con el sol.",
+      "traits": [
+        "Mañanero",
+        "Enfocado",
+        "Inbox cero"
+      ]
+    },
+    "weekendWarrior": {
+      "title": "Guerrero de Fin de Semana",
+      "description": "Mientras otros descansan, tú construyes side projects. El sábado es tu sprint favorito.",
+      "traits": [
+        "Side projects",
+        "Curioso",
+        "Sin reuniones"
+      ]
+    },
+    "polyglot": {
+      "title": "El Políglota",
+      "description": "Saltas entre lenguajes como quien cambia de pestaña. Ningún stack se te resiste.",
+      "traits": [
+        "Versátil",
+        "Explorador",
+        "Full stack"
+      ]
+    },
+    "openSourceStar": {
+      "title": "Estrella Open Source",
+      "description": "La comunidad te sigue y tus repos lo demuestran. Tu código viaja lejos.",
+      "traits": [
+        "Comunidad",
+        "Generoso",
+        "Influyente"
+      ]
+    },
+    "architect": {
+      "title": "El Arquitecto",
+      "description": "Construyes paso a paso, con calma y buena estructura. Lo tuyo es que las cosas duren.",
+      "traits": [
+        "Metódico",
+        "Sólido",
+        "Visión clara"
+      ]
+    }
+  }
+}
