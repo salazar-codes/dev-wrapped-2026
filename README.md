@@ -6,7 +6,80 @@ Un resumen anual al estilo *Wrapped* pero para developers: commits, lenguajes, r
 
 _English summary at the bottom._
 
-## Empezar
+## Crea tu propio Wrapped paso a paso
+
+¿Es tu primera vez con un proyecto así? Sigue estos pasos en orden. No necesitas saber JavaScript.
+
+### 0. Lo que necesitas
+
+- Una cuenta de [GitHub](https://github.com/).
+- [Git](https://git-scm.com/downloads) instalado. Compruébalo con `git --version`.
+- [Node.js](https://nodejs.org/) **20 o superior** (descarga la versión LTS). Compruébalo con `node -v`.
+- Un editor de código, por ejemplo [VS Code](https://code.visualstudio.com/).
+
+### 1. Haz tu copia (fork)
+
+Arriba a la derecha de este repositorio, pulsa **Fork → Create fork**. Tendrás una copia en `github.com/<tu-usuario>/dev-wrapped-2026`.
+
+### 2. Descárgala a tu computadora
+
+```bash
+git clone https://github.com/<tu-usuario>/dev-wrapped-2026.git
+cd dev-wrapped-2026
+npm install
+```
+
+### 3. Dile a la app cuál es tu usuario
+
+Crea tu archivo de configuración local copiando el ejemplo:
+
+```bash
+cp .env.example .env.local      # en Windows (cmd): copy .env.example .env.local
+```
+
+Ábrelo y reemplaza el valor por tu usuario de GitHub:
+
+```
+VITE_WRAPPED_USER=tu-usuario
+```
+
+> `.env.local` es solo tuyo: está en `.gitignore` y nunca se sube.
+
+### 4. Genera tus datos
+
+```bash
+npm run generate -- tu-usuario
+```
+
+Si todo sale bien verás algo como `✔ Saved .../public/data/profiles/tu-usuario.json`. Ese archivo tampoco se sube al repo.
+
+### 5. Míralo en tu navegador
+
+```bash
+npm run dev
+```
+
+Abre http://localhost:5173. Para detenerlo, pulsa `Ctrl + C` en la terminal.
+
+### 6. Publícalo gratis en GitHub Pages
+
+1. Sube tus cambios si hiciste alguno (`git add .`, `git commit -m "mi wrapped"`, `git push`).
+2. En tu fork, ve a **Settings → Pages → Build and deployment → Source** y elige **GitHub Actions**.
+3. En **Settings → Secrets and variables → Actions → Variables → New repository variable**, crea `WRAPPED_USER` con tu usuario.
+4. Abre la pestaña **Actions**. En los forks, GitHub las trae apagadas: pulsa **"I understand my workflows, go ahead and enable them"**.
+5. Elige **Deploy to GitHub Pages → Run workflow**. En 1 o 2 minutos tu sitio estará en `https://<tu-usuario>.github.io/dev-wrapped-2026/`.
+
+### Problemas frecuentes
+
+| Problema | Solución |
+|---|---|
+| Sigo viendo el perfil de *octocat* | Revisa que el archivo se llame exactamente `.env.local`, que exista `public/data/profiles/<tu-usuario>.json` y reinicia `npm run dev`. |
+| `npm run generate` dice `403` o `rate limit` | GitHub limita las consultas sin token. Espera una hora o usa un token personal (ver abajo, opción A). |
+| `fetch is not defined` o errores raros de sintaxis | Tu Node es antiguo. Instala la versión LTS y vuelve a correr `npm install`. |
+| No aparece el workflow en Actions | Activa las Actions del fork (paso 6.4). |
+| El sitio publicado muestra *octocat* | Falta la variable `WRAPPED_USER` (paso 6.3). Créala y vuelve a ejecutar el workflow. |
+
+## Comandos
 
 ```bash
 npm install
