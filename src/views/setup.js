@@ -19,9 +19,19 @@ export function renderAvatar(container, { avatarUrl, name, username }) {
 let resolver = null;
 let initialized = false;
 
+const GLYPH = () => el('span', { class: 'orb__glyph', text: '</>' });
+
+/** Shows the GitHub avatar while typing (no API quota used: plain image URL). */
+function previewAvatar(container, username) {
+  if (!username || !USERNAME_RE.test(username)) return container.replaceChildren(GLYPH());
+  const img = el('img', { src: `https://github.com/${encodeURIComponent(username)}.png?size=240`, alt: '', decoding: 'async' });
+  img.addEventListener('error', () => container.replaceChildren(GLYPH()), { once: true });
+  container.replaceChildren(img);
+}
+
 /**
  * Username view. Resolves with the normalized profile data.
- * In the MVP (`config.data.lockToDefault`) the input is cosmetic and the configured profile is used.
+ * Empty input → default profile (static JSON). Any other username → live data (see src/data/index.js).
  * Can be called again (e.g. from the story close button).
  */
 export function runSetup({ background, parallax }) {
@@ -31,6 +41,9 @@ export function runSetup({ background, parallax }) {
   const handle = $('#setup-handle');
   const submit = $('#setup-submit');
   const error = $('#setup-error');
+  const errorText = $('#setup-error-text');
+  const defaultBtn = $('#setup-default');
+  const avatar = $('#setup-avatar');
 
   const updateHandle = () => {
     handle.textContent = `@${input.value.trim() || config.data.defaultUsername}`;
@@ -38,13 +51,23 @@ export function runSetup({ background, parallax }) {
 
   if (!initialized) {
     initialized = true;
-    $('#setup-demo').hidden = !config.data.lockToDefault;
     let busy = false;
+    let previewTimer = null;
+
+    const showError = (code, vars = {}) => {
+      errorText.textContent = t(`setup.errors.${code}`, { year: config.year, ...vars });
+      // Offer the featured profile when the typed user can't be loaded.
+      defaultBtn.hidden = !['notFound', 'rateLimit', 'noActivity', 'network'].includes(code);
+      error.hidden = false;
+      gsap.fromTo(error, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.35 });
+    };
+
     const go = async (username) => {
       if (busy) return;
       if (username && !USERNAME_RE.test(username)) {
         input.setAttribute('aria-invalid', 'true');
         input.focus();
+        showError('invalid');
         return;
       }
       busy = true;
@@ -53,32 +76,42 @@ export function runSetup({ background, parallax }) {
       submit.setAttribute('aria-label', t('setup.loading'));
       try {
         const data = await getProfile(username);
-        renderAvatar($('#setup-avatar'), data.profile);
+        renderAvatar(avatar, data.profile);
         handle.textContent = `@${data.profile.username}`;
         await gsap.to(form.children, { opacity: 0, y: -20, filter: 'blur(8px)', duration: 0.45, stagger: 0.03, delay: 0.5 });
         view.hidden = true;
         resolver?.(data);
       } catch (err) {
         console.error(err);
-        error.textContent = t('setup.error');
-        error.hidden = false;
+        showError(err.code || 'network', { username, ...(err.vars || {}) });
       } finally {
         busy = false;
         submit.classList.remove('is-loading');
         submit.removeAttribute('aria-label');
       }
     };
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       go(input.value.trim());
     });
     $('#setup-skip').addEventListener('click', () => go(''));
+    defaultBtn.addEventListener('click', () => {
+      input.value = '';
+      updateHandle();
+      previewAvatar(avatar, '');
+      go('');
+    });
     input.addEventListener('input', () => {
       input.removeAttribute('aria-invalid');
+      error.hidden = true;
       updateHandle();
+      clearTimeout(previewTimer);
+      previewTimer = setTimeout(() => previewAvatar(avatar, input.value.trim()), 500);
     });
   }
 
+  error.hidden = true;
   view.hidden = false;
   updateHandle();
   background?.setScene('setup');

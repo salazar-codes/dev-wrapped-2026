@@ -58,6 +58,8 @@ export function normalizeProfile(raw) {
       total: toInt(raw.commits?.total),
       previousYearTotal: raw.commits?.previousYearTotal == null ? null : toInt(raw.commits.previousYearTotal),
       byMonth: fill(raw.commits?.byMonth, 12),
+      /** 'contributions' (GitHub calendar, default) or 'commits' (public commits only, live mode). */
+      unit: raw.commits?.unit === 'commits' ? 'commits' : 'contributions',
     },
     contributions: {
       pullRequests: toInt(raw.contributions?.pullRequests),

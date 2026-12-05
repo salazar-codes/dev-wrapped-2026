@@ -13,7 +13,7 @@ const SWIPE_PX = 50;
  */
 export function runStory({ data, background, parallax, share, onClose }) {
   const view = $('#view-story');
-  const slides = config.story.slides.map((id) => slideRegistry[id]).filter(Boolean);
+  const slides = config.story.slides.map((id) => slideRegistry[id]).filter((s) => s && !s.isEmpty?.(data));
   let index = -1;
   let slideTl = null;
   let progressTl = null;

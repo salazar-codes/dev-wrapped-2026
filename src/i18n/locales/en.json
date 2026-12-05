@@ -20,15 +20,24 @@
   "setup": {
     "badge": "Your profile",
     "title": "Who's coding?",
-    "description": "Type your GitHub username. Leave it empty and we'll use the default profile.",
+    "description": "Type your GitHub username and we'll build your Wrapped from your public data.",
     "label": "GitHub username",
     "placeholder": "github-username",
     "skip": "Skip",
     "submit": "Let's go",
     "note": "We only use public GitHub information.",
-    "demoNote": "Demo version: a configured profile is shown for now.",
     "loading": "Wrapping up your year…",
-    "error": "We couldn't load the data. Check the profile JSON file."
+    "liveNote": "We only use public GitHub information, computed live in your browser.",
+    "defaultHint": "Leave it empty to see the featured profile.",
+    "errors": {
+      "invalid": "That username is not valid. Use letters, numbers and hyphens.",
+      "notFound": "We couldn't find @{username} on GitHub. Check the spelling.",
+      "rateLimit": "GitHub limits requests per hour. Try again in {minutes} min or see the featured profile.",
+      "noActivity": "@{username} has no public activity in {year}. Push a commit and come back!",
+      "network": "We couldn't reach GitHub. Check your connection and try again.",
+      "data": "The profile data has an invalid format."
+    },
+    "showDefault": "See featured profile"
   },
   "story": {
     "progress": "Story {current} of {total}",
@@ -49,7 +58,8 @@
       "bestMonth": "Your most productive month was {month}.",
       "pullRequests": "Pull requests",
       "issues": "Issues",
-      "reviews": "Reviews"
+      "reviews": "Reviews",
+      "labelCommits": "public commits in {year}"
     },
     "languages": {
       "teaser": "Which language did you dream in this year?",
@@ -94,7 +104,8 @@
     "personality": "Dev personality",
     "streak": "Longest streak",
     "streakValue": "{days} days",
-    "peakHour": "Peak hour"
+    "peakHour": "Peak hour",
+    "commitsLive": "Commits in {year}"
   },
   "modal": {
     "title": "Your image to share",

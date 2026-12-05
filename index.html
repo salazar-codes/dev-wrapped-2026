@@ -54,9 +54,12 @@
             <button type="button" class="btn btn--ghost" id="setup-skip"><span data-i18n="setup.skip"></span></button>
             <button type="submit" class="btn btn--lime" id="setup-submit"><span class="btn__label" data-i18n="setup.submit"></span><span class="spinner" aria-hidden="true"></span></button>
           </div>
-          <p class="setup__note" data-i18n="setup.note"></p>
-          <p class="setup__note setup__note--demo" id="setup-demo" data-i18n="setup.demoNote" hidden></p>
-          <p class="setup__error" id="setup-error" role="alert" hidden></p>
+          <div class="setup__error" id="setup-error" role="alert" hidden>
+            <p class="setup__error-text" id="setup-error-text"></p>
+            <button type="button" class="btn btn--ghost setup__error-action" id="setup-default" hidden><span data-i18n="setup.showDefault"></span></button>
+          </div>
+          <p class="setup__note" data-i18n="setup.liveNote"></p>
+          <p class="setup__note setup__note--demo" data-i18n="setup.defaultHint"></p>
         </form>
       </section>
 

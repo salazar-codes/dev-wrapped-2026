@@ -226,7 +226,7 @@ export async function renderSummary(data) {
 
   // Commits + personality
   y = 1390;
-  label(t('shareCard.commits', { year: data.year }), pad, y);
+  label(t(data.commits.unit === 'commits' ? 'shareCard.commitsLive' : 'shareCard.commits', { year: data.year }), pad, y);
   value(formatNumber(data.commits.total), pad, y + 96, `800 84px ${FONT_DISPLAY}`);
   label(t('shareCard.personality'), col2, y);
   ctx.fillStyle = accent;

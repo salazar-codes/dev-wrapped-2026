@@ -20,15 +20,24 @@
   "setup": {
     "badge": "Tu perfil",
     "title": "¿Quién está programando?",
-    "description": "Escribe tu usuario de GitHub. Si lo dejas vacío, usaremos el perfil por defecto.",
+    "description": "Escribe tu usuario de GitHub y armamos tu Wrapped con tus datos públicos.",
     "label": "Usuario de GitHub",
     "placeholder": "usuario-de-github",
     "skip": "Omitir",
     "submit": "Vamos",
     "note": "Solo usamos información pública de GitHub.",
-    "demoNote": "Versión demo: por ahora se muestra un perfil configurado.",
     "loading": "Preparando tu Wrapped…",
-    "error": "No pudimos cargar los datos. Revisa el archivo JSON del perfil."
+    "liveNote": "Usamos solo información pública de GitHub, calculada en vivo en tu navegador.",
+    "defaultHint": "Déjalo vacío para ver el perfil destacado.",
+    "errors": {
+      "invalid": "Ese usuario no es válido. Usa letras, números y guiones.",
+      "notFound": "No encontramos a @{username} en GitHub. Revisa cómo está escrito.",
+      "rateLimit": "GitHub limita las consultas por hora. Intenta de nuevo en {minutes} min o mira el perfil destacado.",
+      "noActivity": "@{username} no tiene actividad pública en {year}. ¡Haz un commit y vuelve!",
+      "network": "No pudimos conectar con GitHub. Revisa tu conexión e inténtalo otra vez.",
+      "data": "Los datos del perfil tienen un formato inválido."
+    },
+    "showDefault": "Ver perfil destacado"
   },
   "story": {
     "progress": "Historia {current} de {total}",
@@ -49,7 +58,8 @@
       "bestMonth": "Tu mes más productivo fue {month}.",
       "pullRequests": "Pull requests",
       "issues": "Issues",
-      "reviews": "Reviews"
+      "reviews": "Reviews",
+      "labelCommits": "commits públicos en {year}"
     },
     "languages": {
       "teaser": "¿En qué lenguaje soñaste este año?",
@@ -94,7 +104,8 @@
     "personality": "Personalidad dev",
     "streak": "Racha más larga",
     "streakValue": "{days} días",
-    "peakHour": "Hora pico"
+    "peakHour": "Hora pico",
+    "commitsLive": "Commits en {year}"
   },
   "modal": {
     "title": "Tu imagen para compartir",

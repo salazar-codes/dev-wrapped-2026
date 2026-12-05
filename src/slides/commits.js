@@ -24,7 +24,7 @@ export default {
     ].filter(([, value]) => value > 0);
     return el('div', { class: 'slide__content center' }, [
       el('p', { class: 'big-number', 'data-depth': '0.8', dataset: { count: c.total } }, formatNumber(c.total)),
-      el('p', { class: 'big-label', text: t('slides.commits.label', { year: data.year }) }),
+      el('p', { class: 'big-label', text: t(c.unit === 'commits' ? 'slides.commits.labelCommits' : 'slides.commits.label', { year: data.year }) }),
       growth,
       el('div', { class: 'bars', style: { width: '100%' }, 'aria-hidden': 'true' },
         c.byMonth.map((v, i) => el('div', { class: 'bars__col' }, [

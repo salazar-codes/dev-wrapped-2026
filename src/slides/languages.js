@@ -9,6 +9,8 @@ export default {
   id: 'languages',
   scene: 'languages',
   accent: 'var(--c-cyan)',
+  /** Skip this slide when there is nothing to show. */
+  isEmpty: (data) => data.languages.length === 0,
   teaser: 'slides.languages.teaser',
   build(data) {
     const list = data.languages.slice(0, config.story.topLanguages);

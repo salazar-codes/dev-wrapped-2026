@@ -25,10 +25,11 @@ export const config = {
   data: {
     /**
      * Which provider loads the profile:
-     *  - 'static': reads JSON from /public/data/profiles/<username>.json
-     *  - 'github': (not implemented yet) will read the GitHub public API.
+     *  - 'hybrid': default user from the static JSON (exact), any typed username live from GitHub.
+     *  - 'static': only JSON files from /public/data/profiles/<username>.json
+     *  - 'github': always live from the public GitHub API (in the visitor's browser, no token).
      */
-    provider: 'static',
+    provider: 'hybrid',
     /**
      * Username used when the input is left empty.
      * Set VITE_WRAPPED_USER in .env.local (or in CI) to use your own profile without editing code.
@@ -39,8 +40,8 @@ export const config = {
     staticBasePath: 'data/profiles',
     /** Demo file committed to the repo, loaded when <username>.json does not exist. */
     fallbackFile: 'default.json',
-    /** Lock the experience to the default profile (MVP). The input stays as UI. */
-    lockToDefault: true,
+    /** Static mode only: ignore the typed username and always show the default profile. */
+    lockToDefault: false,
   },
 
   intro: {

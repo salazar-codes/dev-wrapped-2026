@@ -3,53 +3,164 @@
   "$id": "dev-wrapped/profile.schema.json",
   "title": "Dev Wrapped profile data",
   "type": "object",
-  "required": ["schemaVersion", "year", "profile", "commits", "languages", "topRepos", "activity", "streak"],
+  "required": [
+    "schemaVersion",
+    "year",
+    "profile",
+    "commits",
+    "languages",
+    "topRepos",
+    "activity",
+    "streak"
+  ],
   "properties": {
-    "schemaVersion": { "const": 1 },
-    "year": { "type": "integer", "minimum": 2008 },
-    "generatedAt": { "type": "string", "format": "date" },
+    "schemaVersion": {
+      "const": 1
+    },
+    "year": {
+      "type": "integer",
+      "minimum": 2008
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date"
+    },
     "profile": {
       "type": "object",
-      "required": ["username"],
+      "required": [
+        "username"
+      ],
       "properties": {
-        "username": { "type": "string", "minLength": 1 },
-        "name": { "type": ["string", "null"] },
-        "avatarUrl": { "type": ["string", "null"], "description": "Absolute URL or path inside /public. null = initials." },
-        "bio": { "type": ["string", "null"] },
-        "location": { "type": ["string", "null"] },
-        "followers": { "type": "integer", "minimum": 0 },
-        "following": { "type": "integer", "minimum": 0 },
-        "publicRepos": { "type": "integer", "minimum": 0 },
-        "joinedAt": { "type": ["string", "null"], "format": "date" }
+        "username": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "avatarUrl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Absolute URL or path inside /public. null = initials."
+        },
+        "bio": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "location": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "followers": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "following": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "publicRepos": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "joinedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        }
       }
     },
     "commits": {
       "type": "object",
-      "required": ["total"],
+      "required": [
+        "total"
+      ],
       "properties": {
-        "total": { "type": "integer", "minimum": 0 },
-        "previousYearTotal": { "type": ["integer", "null"], "minimum": 0 },
-        "byMonth": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 12, "maxItems": 12 }
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "previousYearTotal": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "byMonth": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 12,
+          "maxItems": 12
+        },
+        "unit": {
+          "enum": [
+            "contributions",
+            "commits"
+          ],
+          "description": "What total counts. Default: contributions (GitHub calendar)."
+        }
       }
     },
     "contributions": {
       "type": "object",
       "properties": {
-        "pullRequests": { "type": "integer", "minimum": 0 },
-        "issues": { "type": "integer", "minimum": 0 },
-        "reviews": { "type": "integer", "minimum": 0 },
-        "reposContributedTo": { "type": "integer", "minimum": 0 }
+        "pullRequests": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "issues": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reviews": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reposContributedTo": {
+          "type": "integer",
+          "minimum": 0
+        }
       }
     },
     "languages": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["name", "percent"],
+        "required": [
+          "name",
+          "percent"
+        ],
         "properties": {
-          "name": { "type": "string" },
-          "percent": { "type": "number", "minimum": 0, "maximum": 100 },
-          "color": { "type": ["string", "null"], "pattern": "^#[0-9a-fA-F]{6}$" }
+          "name": {
+            "type": "string"
+          },
+          "percent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "color": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          }
         }
       }
     },
@@ -57,46 +168,134 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["name", "stars"],
+        "required": [
+          "name",
+          "stars"
+        ],
         "properties": {
-          "name": { "type": "string" },
-          "description": { "type": ["string", "null"] },
-          "stars": { "type": "integer", "minimum": 0 },
-          "forks": { "type": "integer", "minimum": 0 },
-          "language": { "type": ["string", "null"] },
-          "url": { "type": ["string", "null"] }
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "stars": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "forks": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "language": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
         }
       }
     },
     "activity": {
       "type": "object",
-      "required": ["byWeekday", "byHour"],
+      "required": [
+        "byWeekday",
+        "byHour"
+      ],
       "properties": {
-        "byWeekday": { "description": "Commits per weekday. Index 0 = Sunday ... 6 = Saturday.", "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 7, "maxItems": 7 },
-        "byHour": { "description": "Commits per local hour. Index 0 = 00:00 ... 23 = 23:00.", "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 24, "maxItems": 24 }
+        "byWeekday": {
+          "description": "Commits per weekday. Index 0 = Sunday ... 6 = Saturday.",
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 7,
+          "maxItems": 7
+        },
+        "byHour": {
+          "description": "Commits per local hour. Index 0 = 00:00 ... 23 = 23:00.",
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 24,
+          "maxItems": 24
+        }
       }
     },
     "streak": {
       "type": "object",
-      "required": ["longest"],
+      "required": [
+        "longest"
+      ],
       "properties": {
         "longest": {
           "type": "object",
-          "required": ["days"],
+          "required": [
+            "days"
+          ],
           "properties": {
-            "days": { "type": "integer", "minimum": 0 },
-            "start": { "type": ["string", "null"], "format": "date" },
-            "end": { "type": ["string", "null"], "format": "date" }
+            "days": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "start": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            },
+            "end": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            }
           }
         },
-        "current": { "type": "integer", "minimum": 0 },
-        "activeDays": { "type": "integer", "minimum": 0, "maximum": 366 }
+        "current": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "activeDays": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 366
+        }
       }
     },
     "personality": {
       "type": "object",
       "properties": {
-        "override": { "type": ["string", "null"], "enum": [null, "streakMachine", "nightOwl", "earlyBird", "weekendWarrior", "polyglot", "openSourceStar", "architect"] }
+        "override": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            null,
+            "streakMachine",
+            "nightOwl",
+            "earlyBird",
+            "weekendWarrior",
+            "polyglot",
+            "openSourceStar",
+            "architect"
+          ]
+        }
       }
     }
   }

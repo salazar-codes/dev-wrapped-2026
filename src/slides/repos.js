@@ -8,6 +8,8 @@ export default {
   id: 'repos',
   scene: 'repos',
   accent: '#ffcf5c',
+  /** Skip this slide when there is nothing to show. */
+  isEmpty: (data) => data.topRepos.length === 0,
   teaser: 'slides.repos.teaser',
   build(data) {
     const repos = data.topRepos.slice(0, config.story.topRepos);
