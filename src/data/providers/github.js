@@ -109,7 +109,15 @@ export async function loadGithub(username, year) {
   let commitTotal = 0;
   for (let page = 1; page <= MAX_COMMIT_PAGES; page++) {
     const q = encodeURIComponent(`author:${user} committer-date:${range}`);
-    const res = await api(`/search/commits?q=${q}&per_page=100&page=${page}&sort=committer-date`);
+    let res;
+    try {
+      res = await api(`/search/commits?q=${q}&per_page=100&page=${page}&sort=committer-date`);
+    } catch (err) {
+      // Only page 1 is required. Huge accounts (e.g. torvalds) can fail or hit the
+      // search limit on later pages: keep what we already have instead of aborting.
+      if (page === 1) throw err;
+      break;
+    }
     if (page === 1) commitTotal = res.total_count;
     commitDates.push(...res.items.map((i) => i.commit.author.date));
     if (res.items.length < 100) break;
