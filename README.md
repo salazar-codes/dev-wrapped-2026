@@ -18,6 +18,66 @@ npm run validate:data
 
 `/dist` se puede subir tal cual a GitHub Pages, Netlify, Vercel o cualquier hosting estático.
 
+## Usa tu propio perfil
+
+El repo solo trae un perfil **demo** (`public/data/profiles/default.json`). Tu JSON se genera en tu máquina y **no se sube** (está en `.gitignore`).
+
+### Opción A · Script automático (recomendado)
+
+```bash
+cp .env.example .env.local                # y pon VITE_WRAPPED_USER=tu-usuario
+npm run generate -- tu-usuario            # crea public/data/profiles/tu-usuario.json
+npm run dev
+```
+
+`scripts/generate-profile.js` lee tus datos **públicos** de GitHub y arma el JSON por ti: perfil, repos, lenguajes
+(bytes de los repos con actividad en el año), contribuciones diarias (total, meses, días, racha), hora de tus commits
+y PRs/issues. Opcional: `GITHUB_TOKEN=ghp_xxx npm run generate -- tu-usuario` para tener más límite de peticiones,
+o `npm run generate -- tu-usuario 2025` para otro año.
+
+> "Contribuciones" es el número del calendario de GitHub (commits + PRs + issues…). La hora pico sale solo de commits públicos.
+
+### Opción B · Con una IA
+
+Copia este prompt en tu asistente favorito (con acceso a la web) y guarda la respuesta como `public/data/profiles/<tu-usuario>.json`:
+
+<details>
+<summary>Ver prompt</summary>
+
+```text
+Analiza el perfil público de GitHub https://github.com/<TU-USUARIO> para el año <AÑO>
+y devuélveme SOLO un JSON válido que cumpla el esquema de public/data/schema.json de este repo
+(toma como referencia public/data/profiles/default.json).
+
+Reglas:
+- commits.total = contribuciones del año en el calendario de GitHub; byMonth = 12 valores (ene→dic).
+- activity.byWeekday = 7 valores, índice 0 = domingo. activity.byHour = 24 valores (hora local de los commits).
+- languages = % de bytes de los repos con actividad en el año, con el color de GitHub Linguist.
+- topRepos = 5 repos propios (no forks) ordenados por estrellas.
+- streak.longest = días seguidos con contribuciones (con fechas start/end); activeDays = días con al menos una.
+- Si un dato no se puede obtener, usa 0 o null. No inventes valores.
+- personality.override = null.
+```
+</details>
+
+### Opción C · A mano
+
+Copia `default.json`, renómbralo a `<tu-usuario>.json` y llénalo siguiendo [docs/DATA_SCHEMA.md](docs/DATA_SCHEMA.md).
+Revisa el resultado con `npm run validate:data`.
+
+**¿Qué perfil muestra la app?** Busca `profiles/<VITE_WRAPPED_USER>.json`; si no existe, muestra el demo.
+
+## Desplegar en GitHub Pages
+
+1. Sube el repo a GitHub (rama `main`).
+2. **Settings → Pages → Source: GitHub Actions**.
+3. **Settings → Secrets and variables → Actions → Variables → New variable**: `WRAPPED_USER` = tu usuario.
+4. Haz push (o ejecuta el workflow desde **Actions**).
+
+El workflow `.github/workflows/deploy.yml` genera tu JSON **durante el build** (no queda en el repo), valida, compila y
+publica en `https://<usuario>.github.io/<repo>/`. También corre cada lunes para refrescar tus datos.
+Si alguien hace fork sin definir `WRAPPED_USER`, su sitio muestra el demo.
+
 ## Flujo
 
 1. **Intro**: loader 0→100 %, marca brillante `</>` y título sobre un gradiente iridiscente animado (se puede saltar con un toque, Enter o Esc).
@@ -30,7 +90,8 @@ npm run validate:data
 
 | Quiero cambiar… | Archivo |
 |---|---|
-| Datos del perfil | `public/data/profiles/default.json` ([esquema](docs/DATA_SCHEMA.md)) |
+| Datos del perfil | `npm run generate -- <usuario>` o `public/data/profiles/<usuario>.json` ([esquema](docs/DATA_SCHEMA.md)) |
+| Perfil que se muestra | `.env.local` → `VITE_WRAPPED_USER` |
 | Usuario por defecto, proveedor de datos, tiempos, orden de slides, colores, escenas del fondo | `src/config/app.config.js` |
 | Textos (ES / EN) | `src/i18n/locales/es.json`, `en.json` |
 | Reglas de personalidad | `src/config/personalities.js` |
@@ -74,6 +135,6 @@ public/data/     schema.json + profiles/*.json
 
 ## English
 
-Dev Wrapped is a Wrapped-style yearly recap for developers built from a GitHub profile. Data comes from a JSON file (`public/data/profiles/default.json`, schema in `docs/DATA_SCHEMA.md`); a GitHub API provider can be plugged in later via `src/data/providers/github.js`. All copy lives in `src/i18n/locales`, all settings in `src/config/app.config.js`. Run `npm install && npm run dev`.
+Dev Wrapped is a Wrapped-style yearly recap for developers built from a GitHub profile. Only a demo profile is committed. Generate yours with `npm run generate -- <user>` and set `VITE_WRAPPED_USER` in `.env.local` (schema in `docs/DATA_SCHEMA.md`); for GitHub Pages set the `WRAPPED_USER` repo variable; a GitHub API provider can be plugged in later via `src/data/providers/github.js`. All copy lives in `src/i18n/locales`, all settings in `src/config/app.config.js`. Run `npm install && npm run dev`.
 
 Licensed under MIT.

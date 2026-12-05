@@ -29,11 +29,15 @@ export const config = {
      *  - 'github': (not implemented yet) will read the GitHub public API.
      */
     provider: 'static',
-    /** Username used when the input is left empty. */
-    defaultUsername: 'octocat',
+    /**
+     * Username used when the input is left empty.
+     * Set VITE_WRAPPED_USER in .env.local (or in CI) to use your own profile without editing code.
+     * The app loads public/data/profiles/<username>.json and falls back to the demo file.
+     */
+    defaultUsername: import.meta.env?.VITE_WRAPPED_USER || 'octocat',
     /** Folder (relative to the site root) holding the static JSON files. */
     staticBasePath: 'data/profiles',
-    /** File loaded when <username>.json does not exist. */
+    /** Demo file committed to the repo, loaded when <username>.json does not exist. */
     fallbackFile: 'default.json',
     /** Lock the experience to the default profile (MVP). The input stays as UI. */
     lockToDefault: true,

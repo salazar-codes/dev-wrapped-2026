@@ -2,14 +2,16 @@ import { config } from '../../config/app.config.js';
 
 /**
  * Static provider: reads hand-made JSON files from /public/<staticBasePath>.
- * Lookup order: <username>.json → <fallbackFile>.
+ * Lookup order: <typed username>.json (if not locked) → <defaultUsername>.json → <fallbackFile> (demo).
  */
 export async function loadStatic(username) {
-  const { staticBasePath, fallbackFile, lockToDefault } = config.data;
+  const { staticBasePath, fallbackFile, lockToDefault, defaultUsername } = config.data;
   const base = `${import.meta.env.BASE_URL}${staticBasePath}`.replace(/\/{2,}/g, '/');
-  const candidates = [];
-  if (username && !lockToDefault) candidates.push(`${base}/${encodeURIComponent(username.toLowerCase())}.json`);
-  candidates.push(`${base}/${fallbackFile}`);
+  const file = (name) => `${base}/${encodeURIComponent(name.toLowerCase())}.json`;
+  const candidates = new Set();
+  if (username && !lockToDefault) candidates.add(file(username));
+  if (defaultUsername) candidates.add(file(defaultUsername));
+  candidates.add(`${base}/${fallbackFile}`);
 
   for (const url of candidates) {
     try {
@@ -19,5 +21,5 @@ export async function loadStatic(username) {
       /* try next candidate */
     }
   }
-  throw new Error(`No profile data found (tried: ${candidates.join(', ')}).`);
+  throw new Error(`No profile data found (tried: ${[...candidates].join(', ')}).`);
 }

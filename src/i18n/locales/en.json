@@ -43,7 +43,7 @@
     },
     "commits": {
       "teaser": "Speaking of commits…",
-      "label": "commits in {year}",
+      "label": "contributions in {year}",
       "growthUp": "{percent}% more than last year",
       "growthDown": "{percent}% less than last year",
       "bestMonth": "Your most productive month was {month}.",
@@ -90,7 +90,7 @@
   "shareCard": {
     "topLanguages": "Top languages",
     "topRepos": "Top repos",
-    "commits": "Commits in {year}",
+    "commits": "Contributions in {year}",
     "personality": "Dev personality",
     "streak": "Longest streak",
     "streakValue": "{days} days",

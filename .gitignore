@@ -2,3 +2,10 @@ node_modules
 dist
 .DS_Store
 *.log
+
+# Personal data: only the demo profile is committed.
+# Generate yours with `npm run generate -- <user>` (it stays local).
+public/data/profiles/*.json
+!public/data/profiles/default.json
+.env.local
+.env.*.local

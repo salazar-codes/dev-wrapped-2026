@@ -16,6 +16,12 @@ export default {
           t(c.growthPercent >= 0 ? 'slides.commits.growthUp' : 'slides.commits.growthDown', { percent: Math.abs(c.growthPercent) }));
 
     const months = t('time.months');
+    // Only show the contribution stats that have data.
+    const stats = [
+      ['pullRequests', data.contributions.pullRequests],
+      ['issues', data.contributions.issues],
+      ['reviews', data.contributions.reviews],
+    ].filter(([, value]) => value > 0);
     return el('div', { class: 'slide__content center' }, [
       el('p', { class: 'big-number', 'data-depth': '0.8', dataset: { count: c.total } }, formatNumber(c.total)),
       el('p', { class: 'big-label', text: t('slides.commits.label', { year: data.year }) }),
@@ -26,11 +32,7 @@ export default {
           el('span', { class: 'bars__label', text: months[i].slice(0, 1).toUpperCase() }),
         ]))),
       el('p', { class: 'slide__text', text: t('slides.commits.bestMonth', { month: monthName(c.bestMonth) }) }),
-      el('div', { class: 'stat-row', style: { width: '100%' } }, [
-        ['pullRequests', data.contributions.pullRequests],
-        ['issues', data.contributions.issues],
-        ['reviews', data.contributions.reviews],
-      ].map(([key, value]) => el('div', { class: 'stat glass' }, [
+      stats.length > 0 && el('div', { class: 'stat-row', style: { width: '100%' } }, stats.map(([key, value]) => el('div', { class: 'stat glass' }, [
         el('span', { class: 'stat__value', text: formatNumber(value) }),
         el('span', { class: 'stat__label', text: t(`slides.commits.${key}`) }),
       ]))),
