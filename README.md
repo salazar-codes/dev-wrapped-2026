@@ -27,6 +27,8 @@ Un resumen anual al estilo *Wrapped* pero para developers: commits, lenguajes, r
 
 _English summary at the bottom._
 
+> Prueba el sitio desde aquí: https://salazar-codes.github.io/dev-wrapped-2026/
+
 ## Crea tu propio Wrapped paso a paso
 
 ¿Es tu primera vez con un proyecto así? Sigue estos pasos en orden. No necesitas saber JavaScript.
