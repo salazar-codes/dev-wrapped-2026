@@ -1,4 +1,25 @@
-# Dev Wrapped 2026
+<p align="center">
+  <img src="docs/banner.jpg" alt="Dev Wrapped 2026" width="100%" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/JavaScript-ES2022-F7DF1E?logo=javascript&logoColor=black" alt="JavaScript ES2022" />
+  <img src="https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white" alt="CSS3" />
+  <img src="https://img.shields.io/badge/Vite-8.4-646CFF?logo=vite&logoColor=white" alt="Vite 8.4" />
+  <img src="https://img.shields.io/badge/GSAP-3.15-0AE448?logo=greensock&logoColor=black" alt="GSAP 3.15" />
+  <img src="https://img.shields.io/badge/WebGL-990000?logo=webgl&logoColor=white" alt="WebGL" />
+  <img src="https://img.shields.io/badge/Node.js-%E2%89%A520-5FA04E?logo=nodedotjs&logoColor=white" alt="Node.js 20+" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/salazar-codes/dev-wrapped-2026/actions/workflows/deploy.yml"><img src="https://github.com/salazar-codes/dev-wrapped-2026/actions/workflows/deploy.yml/badge.svg" alt="Deploy" /></a>
+  <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License" />
+  <img src="https://img.shields.io/badge/i18n-ES%20%7C%20EN-c9f45b" alt="ES | EN" />
+  <img src="https://img.shields.io/badge/uso-educativo-ff7a6b" alt="Uso educativo" />
+</p>
+
+<h1 align="center">Dev Wrapped 2026</h1>
 
 Un resumen anual al estilo *Wrapped* pero para developers: commits, lenguajes, repos, rachas y tu "personalidad dev", con una intro animada y una imagen resumen descargable.
 
@@ -139,6 +160,21 @@ Copia `default.json`, renómbralo a `<tu-usuario>.json` y llénalo siguiendo [do
 Revisa el resultado con `npm run validate:data`.
 
 **¿Qué perfil muestra la app?** Busca `profiles/<VITE_WRAPPED_USER>.json`; si no existe, muestra el demo.
+
+## Modo dinámico (cualquier usuario)
+
+Por defecto `config.data.provider = 'hybrid'`:
+
+- **Input vacío** (o el usuario por defecto) → se carga el JSON de `public/data/profiles/` con datos exactos (calendario de contribuciones).
+- **Cualquier otro usuario** → se consulta **en vivo** la API pública de GitHub desde el navegador del visitante (`src/data/providers/github.js`).
+
+Detalles del modo en vivo:
+
+- **Sin costo ni backend:** no usa tokens ni keys. El límite (60 consultas/hora por IP) es de **cada visitante**, no tuyo. Un Wrapped usa ~8 consultas y se guarda en caché (`localStorage`, 1 hora).
+- **Datos aproximados:** desde el navegador no se puede leer el calendario de contribuciones, así que se calcula con los **commits públicos** del año (hasta 300 para horas, días y racha). Los lenguajes se estiman por tamaño de repo.
+- **Errores controlados:** usuario inválido, usuario que no existe, límite de GitHub alcanzado, sin actividad pública en el año o sin conexión. En casi todos se ofrece "Ver perfil destacado".
+
+Para usar solo JSON (sin consultas en vivo) pon `provider: 'static'`; para siempre en vivo, `'github'`.
 
 ## Desplegar en GitHub Pages
 
