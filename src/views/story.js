@@ -43,6 +43,7 @@ export function runStory({ data, background, parallax, share, onClose }) {
   view.replaceChildren(root);
   view.hidden = false;
   document.querySelector('#lang-toggle')?.classList.add('in-story');
+  document.body.classList.add('is-story');
 
   // ---------- Slides ----------
   const actions = {
@@ -198,6 +199,7 @@ export function runStory({ data, background, parallax, share, onClose }) {
     document.removeEventListener('visibilitychange', onVisibility);
     offLocale();
     document.querySelector('#lang-toggle')?.classList.remove('in-story');
+    document.body.classList.remove('is-story');
     gsap.to(root, {
       opacity: 0,
       scale: 0.96,

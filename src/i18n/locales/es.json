@@ -11,7 +11,10 @@
     "previous": "Anterior",
     "pause": "Pausar",
     "resume": "Reanudar",
-    "skip": "Toca para saltar"
+    "skip": "Toca para saltar",
+    "by": "by",
+    "repo": "Ver el código en GitHub",
+    "repoTip": "Accede al repo desde aquí"
   },
   "hero": {
     "subtitle": "Descubre cómo fue tu {year} en código: lenguajes, repos, commits y un poco de tu personalidad dev.",

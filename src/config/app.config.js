@@ -10,7 +10,10 @@ export const config = {
     titleWords: ['DEV', 'WRAPPED'],
     /** Text printed in the footer of the shareable image (e.g. your deployed URL). */
     siteLabel: 'github.com/{username}',
-    repoUrl: 'https://github.com/',
+    /** Source code link shown as the GitHub icon (top-left corner). Empty string hides it. */
+    repoUrl: 'https://github.com/salazar-codes/dev-wrapped-2026',
+    /** Footer credit ("by <label>"). Set label to '' to hide it. */
+    credit: { label: 'techingnotes', url: 'https://linktr.ee/techingnotes' },
   },
 
   /** Recap year shown in titles. The data file also carries its own `year`. */

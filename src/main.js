@@ -38,10 +38,27 @@ function createBackground() {
   }
 }
 
+/** GitHub repo corner link + "by ..." footer, both driven by config.brand. */
+function setupLinks() {
+  const { repoUrl, credit } = config.brand;
+  const repo = document.getElementById('repo-link');
+  if (repoUrl) {
+    repo.href = repoUrl;
+    repo.hidden = false;
+  }
+  if (credit?.label) {
+    const link = document.getElementById('credit-link');
+    link.href = credit.url;
+    link.textContent = credit.label;
+    document.getElementById('site-footer').hidden = false;
+  }
+}
+
 async function start() {
   applyTheme();
   applyStaticTranslations();
   document.getElementById('lang-toggle').addEventListener('click', toggleLocale);
+  setupLinks();
 
   const background = createBackground();
   const parallax = createParallax(background);

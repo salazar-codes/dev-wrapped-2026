@@ -118,7 +118,7 @@
 
 .intro__skip {
   position: absolute;
-  bottom: calc(18px + var(--safe-bottom));
+  bottom: calc(36px + var(--safe-bottom));
   margin: 0;
   font-size: 12px;
   letter-spacing: 0.04em;

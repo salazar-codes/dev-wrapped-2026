@@ -11,7 +11,10 @@
     "previous": "Previous",
     "pause": "Pause",
     "resume": "Resume",
-    "skip": "Tap to skip"
+    "skip": "Tap to skip",
+    "by": "by",
+    "repo": "View the source on GitHub",
+    "repoTip": "Access the repo here"
   },
   "hero": {
     "subtitle": "See how your {year} in code went: languages, repos, commits and a bit of your dev personality.",

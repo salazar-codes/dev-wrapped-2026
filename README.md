@@ -204,6 +204,7 @@ Si alguien hace fork sin definir `WRAPPED_USER`, su sitio muestra el demo.
 | Datos del perfil | `npm run generate -- <usuario>` o `public/data/profiles/<usuario>.json` ([esquema](docs/DATA_SCHEMA.md)) |
 | Perfil que se muestra | `.env.local` → `VITE_WRAPPED_USER` |
 | Usuario por defecto, proveedor de datos, tiempos, orden de slides, colores, escenas del fondo | `src/config/app.config.js` |
+| Link al repo (ícono de GitHub) y crédito del footer ("by …") | `src/config/app.config.js` → `brand.repoUrl`, `brand.credit` |
 | Textos (ES / EN) | `src/i18n/locales/es.json`, `en.json` |
 | Reglas de personalidad | `src/config/personalities.js` |
 | Diseño de la imagen para compartir | `src/share/renderSummary.js` |

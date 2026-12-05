@@ -213,3 +213,62 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .grain, .btn--gradient { animation: none; }
 }
+
+/* GitHub repo link (top-left) */
+.repo-link {
+  position: fixed;
+  z-index: 40;
+  top: calc(14px + var(--safe-top));
+  left: max(14px, calc((100vw - var(--frame-w)) / 2 + 14px));
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  color: var(--c-text, #fff);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.repo-link:hover,
+.repo-link:focus-visible { transform: scale(1.08); background: rgba(255, 255, 255, 0.16); }
+.repo-link__tip {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  translate: -6px -50%;
+  white-space: nowrap;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(10, 10, 10, 0.85);
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, translate 0.2s ease;
+}
+.repo-link:hover .repo-link__tip,
+.repo-link:focus-visible .repo-link__tip { opacity: 1; translate: 0 -50%; }
+
+/* "by techingnotes" footer */
+.site-footer {
+  position: fixed;
+  z-index: 30;
+  left: 0;
+  right: 0;
+  bottom: calc(10px + var(--safe-bottom));
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--c-muted);
+  pointer-events: none;
+}
+.site-footer a {
+  pointer-events: auto;
+  color: var(--c-text, #fff);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+.site-footer a:hover { color: var(--c-lime); border-color: currentColor; }
+
+body.is-story .repo-link,
+body.is-story .site-footer { display: none; }
